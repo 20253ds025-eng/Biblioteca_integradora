@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -22,6 +23,19 @@ public class MultaController {
             "CIENCIAS", 6,
             "LITERATURA", 4
     );
+
+    /**
+     * ruta raíz para saber que el servicio está vivo y ver un ejemplo rápido
+     */
+    @GetMapping("/")
+    public ResponseEntity<?> inicio() {
+        return ResponseEntity.ok(Map.of(
+                "servicio", "auxiliar",
+                "estado", "UP",
+                "ejemplo", "/multas?seccion=CIENCIAS&dias=3",
+                "secciones", List.of("INFANTIL", "REFERENCIA", "GENERAL", "CIENCIAS", "LITERATURA")
+        ));
+    }
 
     /**
      * saca la cuenta de la multa por día y el total
