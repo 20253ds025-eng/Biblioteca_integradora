@@ -1,0 +1,7 @@
+target/
+*.log
+token.txt
+credenciales.txt
+.env
+*.iml
+.idea/
